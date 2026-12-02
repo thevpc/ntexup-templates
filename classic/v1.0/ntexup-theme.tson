@@ -1,7 +1,2 @@
-theme(
-    name: "classic"
-    version: "1.0"
-    binaries: "1.2.0.0"
-    layouts: [small, medium, large]
-    recommended: "medium"
-)
+{name, version, binaries, layouts, recommended}
+{classic, "1.0", "1.2.0.0", [small, medium, large], medium}

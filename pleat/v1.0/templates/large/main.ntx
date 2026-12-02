@@ -1,0 +1,8 @@
+documentTitle = "Project Brief"
+documentSubtitle = "Scope, evidence, and next steps"
+documentAuthor = "Your Name"
+documentAuthorEmail = "you@example.com"
+documentAuthorAffiliation = "Your Team"
+
+include("01-styles")
+include("02-pages")

@@ -1,0 +1,7 @@
+agenda-slide(title: "Agenda"){
+    ol{
+        ¶ Define the objective
+        ¶ Review the evidence
+        ¶ Agree on next steps
+    }
+}

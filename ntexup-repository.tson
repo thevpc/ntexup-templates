@@ -1,5 +1,8 @@
 {name, version, binaries, layouts, recommended}
+{atelier, "1.0", "1.2.0.0", [small, medium, large], medium}
 {classic, "1.0", "1.2.0.0", [small, medium, large], medium}
 {eniso, "1.0", "1.2.0.0", [small, medium, large], medium}
 {ibtihel, "1.0", "1.1.0.0", [small, medium, large], medium}
 {meridian, "1.0", "1.2.0.0", [small, medium, large], medium}
+{orbit, "1.0", "1.2.0.0", [small, medium, large], medium}
+{pleat, "1.0", "1.2.0.0", [small, medium, large], medium}

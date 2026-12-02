@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="fold" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#4b293e"/>
+      <stop offset=".48" stop-color="#8c445c"/>
+      <stop offset="1" stop-color="#512b44"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffc6a1"/>
+      <stop offset=".46" stop-color="#eb8b78"/>
+      <stop offset="1" stop-color="#ad5360"/>
+    </linearGradient>
+  </defs>
+  <path fill="#392638" d="M0 0H609L352 421C243 600 328 768 439 900H0Z"/>
+  <path fill="#522d43" d="M0 0H473L245 167C124 256 56 356 0 458Z"/>
+  <path fill="url(#fold)" d="M671 0H755L429 328C256 501 222 644 290 790L342 900H83L39 672C7 506 82 384 219 296Z"/>
+  <path fill="url(#clay)" d="M533 121L373 292C213 463 149 587 148 749L178 900H0V658C0 480 97 365 247 280Z"/>
+  <path fill="#ffcaab" d="M0 658C0 480 97 365 247 280L533 121L254 296C124 377 31 489 18 660L0 788Z"/>
+</svg>

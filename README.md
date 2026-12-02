@@ -28,18 +28,21 @@ theme-repositories(
     default
 )
 
-theme("classic:medium#1.0")
+theme("classic#1.0")
 ```
 
 The `default` alias points at `github://thevpc/ntexup-templates`. You can change
 the theme name (here `classic`) to one of the available themes:
 
+- orbit — a midnight theme with orbital geometry
+- atelier — a light editorial theme with a teal accent
 - classic
 - eniso
 - meridian
 - ibtihel
+- pleat — a warm editorial theme with sculpted plum and copper bookends
 
-`theme(...)` uses the `name:layout#version` shape. The layout is used when
+`theme(...)` uses the `name#version` shape. Layouts are only used when
 scaffolding a project with `new`; rendering only needs the name and version.
 
 You can customize the theme by setting variables in your `main.ntx` before the
@@ -49,10 +52,32 @@ You can customize the theme by setting variables in your `main.ntx` before the
 documentColorAccent = 0
 themeShowPalette = true
 
-theme("classic:medium#1.0")
+theme("classic#1.0")
 ```
 
 `documentColorAccent` accepts an index from 0 to 11.
+
+### Using Pleat
+
+Set your document title and author details before the theme declaration. To
+use a local checkout of this repository, point `theme-repositories` at its root:
+
+```tson
+theme-repositories("./ntexup-templates")
+theme("pleat#1.0")
+```
+
+In the documentation showcase, set `themeName = "pleat"` on the first line
+of `main.ntx`, then run `./make-images` from the showcase directory.
+
+To start a deck from a registered repository, use
+`nuts ntexup new --template=pleat:medium`. For a local checkout, pass
+`--template=./ntexup-templates/pleat/v1.0/templates/medium`. Use `small` for a
+single file or `large` for section folders and a separate styles directory.
+
+Pleat uses a serif display face, sans-serif body text, and monospace labels.
+`documentColorAccent` rotates the content palette. The cover and closing
+artwork keep their plum and copper colors across accent choices.
 
 For a portable deck, vendor the theme and every external asset:
 
@@ -98,10 +123,13 @@ table fragment: the first row is the header, the following rows are data.
 
 ```tson
 {name, version, binaries, layouts, recommended}
+{atelier, "1.0", "1.2.0.0", [small, medium, large], medium}
 {classic, "1.0", "1.2.0.0", [small, medium, large], medium}
 {eniso, "1.0", "1.2.0.0", [small, medium, large], medium}
 {ibtihel, "1.0", "1.1.0.0", [small, medium, large], medium}
 {meridian, "1.0", "1.2.0.0", [small, medium, large], medium}
+{orbit, "1.0", "1.2.0.0", [small, medium, large], medium}
+{pleat, "1.0", "1.2.0.0", [small, medium, large], medium}
 ```
 
 `nuts ntexup build-repo .` also derives one compatibility-filtered index for
@@ -112,24 +140,19 @@ ntexup-repository-1.2.0.0.tson
 ntexup-repository-1.1.0.0.tson
 ```
 
-The named `theme(name:..., layouts:..., ...)` form is still accepted. The theme
-version file remains the source from which the compact index is generated:
+The theme version file is the source from which the index is generated, and it
+uses the same table shape:
 
 ```tson
-theme(
-    name: "classic"
-    version: "1.0"
-    binaries: "1.2.0.0"
-    layouts: [small, medium, large]
-    recommended: "medium"
-)
+{name, version, binaries, layouts, recommended}
+{classic, "1.0", "1.2.0.0", [small, medium, large], medium}
 ```
 
 If an index omits `layouts`, the loader falls back to `ntexup-theme.tson` and
 then to the folders under `templates/`. Run `nuts ntexup build-repo .` after
-changing a theme so the main and per-binary indexes are regenerated. Legacy
-per-layout `template(...)` repository entries are still supported, and
-`nuts ntexup build-repo .` rewrites them into this format.
+changing a theme so the main and per-binary indexes are regenerated.
+`build-repo` migrates old `theme(...)`/`template(...)` metadata and removes
+`ndoc-*` indexes; `ndoc-*` files are no longer read at runtime.
 
 ## Related Repositories
 

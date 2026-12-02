@@ -1,0 +1,20 @@
+content-slide(title: "Evidence and next steps"){
+    body2a{
+        group{
+            kicker("Evidence")
+            ul(position: (0, 12), size: (100, 88), origin: top-left){
+                ¶ Summarize the strongest observation.
+                ¶ Include a supporting figure or source.
+            }
+        }
+    }
+    body2b{
+        group{
+            kicker("Next steps")
+            ul(position: (0, 12), size: (100, 88), origin: top-left){
+                ¶ Name the decision the audience can make.
+                ¶ Assign an owner and a due date.
+            }
+        }
+    }
+}
