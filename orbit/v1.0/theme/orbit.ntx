@@ -1,0 +1,922 @@
+////////////////////
+// orbit theme (single file to simplify AI edition)
+////////////////////
+
+import(
+    "stdlib"
+    "layout"
+    "image"
+    "text"
+    "plantuml"
+    "animated-gif"
+    "svg"
+    "shapes2d"
+    "shapes3d"
+    "plot2d"
+    "scoreboard"
+    "table"
+    "presenters"
+    "latex"
+)
+
+
+
+////////////////////
+// VARS
+////////////////////
+
+documentTitle:="My Document"
+documentSubtitle:=""
+documentSubsubtitle:=""
+documentAuthor:="Author"
+documentAuthorEmail:="author@example.com"
+documentAuthorAffiliation:=""
+documentChapter:=""
+documentDate:=""
+documentVersion:="1.0"
+
+themeShowPalette:=false
+documentColorAccent:=0
+// Orbit — a midnight palette with turquoise, violet and champagne accents
+documentColors:=arrayLeftRotate([
+    "#65dfd4", // 0: Radiant champagne gold — primary accent
+    "#96a7ff", // 1: Luminous azure blue
+    "#5cdbb4", // 2: Emerald mint green
+    "#efc97e", // 3: Warm amber gold
+    "#ff8589", // 4: Coral rose red
+    "#c58eff", // 5: Soft violet purple
+    "#6ccafa", // 6: Cyan ice blue
+    "#f5a970", // 7: Vibrant orange
+    "#ef9cd7", // 8: Orchid pink
+    "#a5df8f", // 9: Bright spring lime
+    "#a6bad0", // 10: Slate silver
+    "#f6db9e"  // 11: Light canary highlight
+], either(documentColorAccent, 0))
+
+// Core neutrals — the Orbit midnight surface system (kept outside the rotating accent array
+// so the look stays stable even if documentColorAccent is changed)
+documentBg:="#081326"            // page background — near-black charcoal
+documentSurface:="#101f38"       // raised panel / card surface
+documentSurfaceAlt:="#172a47"    // secondary panel surface
+documentLine:="#304563"          // hairline dividers / borders
+documentTextPrimary:="#f5f7fc"   // primary text — warm ivory
+documentTextSecondary:="#b2c1d6" // secondary text — cool grey
+documentTextMuted:="#8094ad"     // muted / tertiary text
+
+// Fixed semantic colors for callouts (independent from the rotating accent)
+semanticInfoColor:="#6b8caf"
+semanticInfoBg:="#131922"
+semanticWarningColor:="#c9974a"
+semanticWarningBg:="#1c160e"
+semanticErrorColor:="#b5654f"
+semanticErrorBg:="#1e1310"
+semanticSuccessColor:="#7c9885"
+semanticSuccessBg:="#121a15"
+
+
+////////////////////
+// STYLES
+////////////////////
+
+styles{
+    all{
+        font-size : 4.5%P
+        font-family : "SansSerif",
+        color: documentTextPrimary
+    }
+
+    source{
+        font-size : 1.85%P,
+        font-family : "monospaced",
+        source-primary-color: documentTextPrimary
+        source-keyword-color: documentColors[0]
+        source-entity-color: "#8ecae6"
+        source-action-color: "#a5b4fc"
+        source-annotation-color: "#fca5a5"
+        source-variable-color: "#f0a6ca"
+        source-operator-color: documentTextPrimary
+        source-separator-color: documentTextSecondary
+        source-comments-color: documentTextMuted
+        source-string-color: "#a8c98a"
+        source-input-color: "#e9c46a"
+        source-path-color: "#8ecae6"
+        source-version-color: documentColors[5]
+        source-number-color: documentColors[5]
+        source-date-color: documentColors[5]
+        source-boolean-color: documentColors[5]
+        source-option-color: "#c3a6e8"
+        source-title-color: documentTextPrimary
+        source-error-color: "#ff8589"
+        source-keyword-font-bold
+        background-color: "#0a192e"
+        color: documentTextPrimary
+        draw-contour: true
+        padding: (0.8%P, 0.4%P)
+    }
+
+    page{
+        background-color: documentBg
+    }
+
+    text{
+        text-wrap: wrap
+
+        // fenced code inside `text` keeps the dark theme's code palette
+        source-code-font-family: "monospaced"
+        source-primary-color: documentTextPrimary
+        source-keyword-color: documentColors[0]
+        source-entity-color: "#8ecae6"
+        source-action-color: "#a5b4fc"
+        source-annotation-color: "#fca5a5"
+        source-variable-color: "#f0a6ca"
+        source-operator-color: documentTextPrimary
+        source-separator-color: documentTextSecondary
+        source-comments-color: documentTextMuted
+        source-string-color: "#a8c98a"
+        source-input-color: "#e9c46a"
+        source-path-color: "#8ecae6"
+        source-version-color: documentColors[5]
+        source-number-color: documentColors[5]
+        source-date-color: documentColors[5]
+        source-boolean-color: documentColors[5]
+        source-option-color: "#c3a6e8"
+        source-title-color: documentTextPrimary
+        source-error-color: "#ff8589"
+    }
+
+    @ul-item{
+        margin : (1.8, 0)
+        at: left,
+        font-size: 3.2%P
+        text-wrap: wrap
+    }
+    @ul-bullet{
+        background-color: documentColors[0]
+        at: left,
+        size: 1.6%P
+    }
+    @ol-bullet{
+        color: documentColors[0]
+        at: center,
+        font-bold
+    }
+    @ol-item{
+        at: left,
+        margin: (1.8, 0)
+        font-size: 3.2%P
+        text-wrap: wrap
+    }
+    @compact{
+        font-size: 2.3%P
+    }
+    @compact-list{
+        font-size: 2.3%P
+    }
+    @large{
+        font-size: 3.4%P
+    }
+    ellipse{
+        at: center,
+    }
+    arc{
+        at: center,
+    }
+
+    @image-fig{
+        margin: 2
+    }
+    @image-fig-legend{
+        at: bottom
+        font-size: 1.6%P
+        color: documentTextSecondary
+    }
+    table{
+        font-size: 2.8%P
+        color: documentTextPrimary
+        background-color: documentBg
+        draw-grid
+        line-color: documentLine
+        padding: (0.8%P, 0.3%P)
+    }
+    table-header{
+        font-size: 2.8%P
+        font-bold
+        color: documentBg
+        background-color: documentColors[0]
+    }
+    table-footer{
+        font-size: 2.5%P
+        font-bold
+        color: documentTextSecondary
+        background-color: documentSurfaceAlt
+    }
+    table-row(row: even): {
+        background-color: documentSurface
+    }
+    table-cell{
+        padding: (0.8%P, 0.3%P)
+    }
+
+    @table-striped{
+        background-color: documentBg
+        row(row: even){
+            background-color: documentSurfaceAlt
+        }
+        table-header{
+            font-bold
+            color: documentBg
+            background-color: documentColors[0]
+        }
+        cell{ padding: (0.8%P, 0.3%P) }
+    }
+
+    @table-bordered{
+        background-color: documentBg
+        draw-grid
+        line-color: documentLine
+        row{
+            background-color: documentBg
+            color: documentTextPrimary
+        }
+        table-header{
+            font-bold
+            background-color: documentSurfaceAlt
+        }
+        cell{ padding: (0.8%P, 0.3%P) }
+    }
+
+    @image-fig-title{
+        at: top
+        font-size: 2.2%P
+        font-bold,
+        color: documentColors[0]
+    }
+
+    // Shape primitives — default to centered placement, matching ellipse/arc above,
+    // so a bare shape() call behaves consistently across the whole showcase.
+    triangle{ at: center }
+    square{ at: center }
+    circle{ at: center }
+    rhombus{ at: center }
+    diamond{ at: center }
+    parallelogram{ at: center }
+    trapezoid{ at: center }
+    pentagon{ at: center }
+    hexagon{ at: center }
+    heptagon{ at: center }
+    octagon{ at: center }
+    nonagon{ at: center }
+    decagon{ at: center }
+    polygon{ at: center }
+    donut{ at: center }
+    pie{ at: center }
+    cylinder{ at: center }
+
+    // Grid hairlines follow the theme's own dividers instead of a default black grid
+    grid{
+        line-color: documentLine
+    }
+
+    // Inline LaTeX equations and NTF rich-text inherit the theme's ivory foreground
+    eq{
+        color: documentTextPrimary
+    }
+    ntf{
+        color: documentTextPrimary
+    }
+}
+
+////////////////////
+// COMPONENTS
+////////////////////
+
+@define image-fig(src, title:"", legend:"", at:center, size:30){
+    @(img) group(at: at, size: size){
+        rectangle(background-color: documentSurface, color: documentLine, draw-contour: true, round-corner: 3)
+        @(image-fig) image(src, size: (92, 80), at: center, preserve-aspect-ratio)
+        @(image-fig-title) text("${title}")
+        @(image-fig-legend) text("${legend}")
+    }
+}
+
+@define card(accentColor: ""){
+    group(margin: 1, row-weight: 70){
+        rectangle(background-color: documentSurface, color: documentLine, draw-contour: true, round-corner: 4)
+        rectangle(background-color: either(accentColor, documentColors[0]), position: (0, 6), size: (0.35%P, 88))
+        @define kicker(text, color: ""){
+            group(position: (4, 3), size: (92, 8), origin: top-left){
+                rectangle(position: (0, 50), size: (1.2%P, 0.35%P), origin: left, background-color: either(color, either(accentColor, documentColors[0])))
+                text("${text}", position: (1.8%P, 50), origin: left, font-size: 2.2%P, font-bold, color: either(color, either(accentColor, documentColors[0])))
+            }
+        }
+        styles{
+            unordered-list{
+                position: (4, 12)
+                size: (92, 86)
+                origin: top-left
+            }
+            ul{
+                position: (4, 12)
+                size: (92, 86)
+                origin: top-left
+            }
+            ordered-list{
+                position: (4, 12)
+                size: (92, 86)
+                origin: top-left
+            }
+            ol{
+                position: (4, 12)
+                size: (92, 86)
+                origin: top-left
+            }
+            column{
+                position: (4, 12)
+                size: (92, 86)
+                origin: top-left
+            }
+            col{
+                position: (4, 12)
+                size: (92, 86)
+                origin: top-left
+            }
+            source{
+                position: (4, 12)
+                size: (92, 86)
+                origin: top-left
+                font-size: 1.85%P
+            }
+            @ul-item{
+                font-size: 2.3%P
+                margin: (1.2, 0)
+                text-wrap: wrap
+            }
+            @ol-item{
+                font-size: 2.3%P
+                margin: (1.2, 0)
+                text-wrap: wrap
+            }
+            @ul-bullet{
+                size: 1.3%P
+            }
+        }
+        slot
+    }
+}
+
+@define kicker(text, color: ""){
+    group(size: (100, 6)){
+        rectangle(position: (0, 50), size: (1.2%P, 0.35%P), origin: left, background-color: either(color, documentColors[0]))
+        text("${text}", position: (1.8%P, 50), origin: left, font-size: 2.2%P, font-bold, color: either(color, documentColors[0]))
+    }
+}
+
+@define divider(width: 40, thickness: 0.3){
+    rectangle(size: (width, thickness), background-color: documentColors[0])
+}
+
+@define stat(value, label){
+    group(margin: 1){
+        text("${value}", position: (50, 38), origin: center, font-size: 7.5%P, font-bold, color: documentColors[0])
+        text("${label}", position: (50, 68), origin: center, font-size: 2.8%P, color: documentTextSecondary)
+    }
+}
+
+@define quote(author: ""){
+    group(margin: 3){
+        rectangle(background-color: documentColors[0], position: (0, 4), size: (0.35%P, 92))
+        group(position: (5, 4), size: (93, 92)){
+            slot
+            text(either("${author}", ""), position: (0, 92), font-size: 3%P, color: documentTextSecondary, font-bold)
+        }
+    }
+}
+
+@define panel(background: "", title:"", accentColor){
+    group(margin: 2){
+        rectangle(
+            background-color: either(background, documentSurface),
+            color: documentLine,
+            draw-contour: true,
+            round-corner: 6
+        )
+        group(position: (3, 12), size: (94, 85)){
+            text(either("${title}", ""), font-size: 3%P, font-bold, position: (0, 0), origin: top-left, color: either(accentColor, documentColors[0]))
+            group(position: (0, 14), size: (100, 86)){
+                slot
+            }
+        }
+    }
+}
+
+@define callout(title: "", accentColor, bgColor){
+    group(margin: 1, row-weight: 30){
+        rectangle(background-color: bgColor, color: documentLine, draw-contour: true, round-corner: 4)
+        rectangle(background-color: accentColor, position: (0, 0), size: (1.5, 100))
+        group(position: (4, 4), size: (92, 92), origin: top-left){
+            text(either("${title}", ""), position: (0, 0), origin: top-left, font-bold, color: documentTextPrimary, font-size: 2.2%P)
+            group(position: (0, 18), size: (100, 80), origin: top-left){
+                styles{
+                    all{
+                        font-size: 2.0%P
+                        color: documentTextPrimary
+                    }
+                }
+                slot
+            }
+        }
+    }
+}
+
+@define hint-info(title){
+    callout(title: either("${title}", "Information"), accentColor: semanticInfoColor, bgColor: semanticInfoBg){
+        slot
+    }
+}
+
+@define hint-warning(title){
+    callout(title: either("${title}", "Warning"), accentColor: semanticWarningColor, bgColor: semanticWarningBg){
+        slot
+    }
+}
+
+@define hint-error(title){
+    callout(title: either("${title}", "Important"), accentColor: semanticErrorColor, bgColor: semanticErrorBg){
+        slot
+    }
+}
+
+@define hint-success(title){
+    callout(title: either("${title}", "Note"), accentColor: semanticSuccessColor, bgColor: semanticSuccessBg){
+        slot
+    }
+}
+
+@define definition(title){
+    callout(title: either("${title}", "Definition"), accentColor: semanticInfoColor, bgColor: semanticInfoBg){
+        slot
+    }
+}
+
+@define theorem(title){
+    callout(title: either("${title}", "Theorem"), accentColor: documentColors[0], bgColor: documentSurfaceAlt){
+        slot
+    }
+}
+
+@define example(title){
+    callout(title: either("${title}", "Example"), accentColor: semanticSuccessColor, bgColor: semanticSuccessBg){
+        slot
+    }
+}
+
+@define remark(title){
+    callout(title: either("${title}", "Remark"), accentColor: semanticWarningColor, bgColor: semanticWarningBg){
+        slot
+    }
+}
+
+////////////////////
+// COVER SLIDE
+////////////////////
+
+@define cover-slide(){
+    page{
+        styles{
+            @kicker{
+                color: documentColors[0],
+                origin: left,
+                position: (8, 18),
+                font-size: 2.8%P,
+                font-family: "SansSerif",
+                font-bold
+            }
+            @title{
+                color: documentTextPrimary,
+                origin: left,
+                position: (8, 32),
+                font-size: 7.5%P,
+                font-family: "SansSerif",
+                font-bold
+            }
+            @subtitle{
+                color: documentColors[0],
+                origin: left,
+                position: (8, 44),
+                font-size: 3.8%P,
+                font-family: "SansSerif",
+                font-bold
+            }
+            @subsubtitle{
+                color: documentTextSecondary,
+                origin: left,
+                position: (8, 50),
+                font-size: 3%P,
+                font-family: "SansSerif"
+            }
+            @author{
+                color: documentTextPrimary,
+                origin: left,
+                position: (8, 84),
+                font-size: 3.4%P,
+                font-bold
+            }
+            @affiliation{
+                color: documentTextSecondary,
+                origin: left,
+                position: (8, 88.5),
+                font-size: 2.8%P
+            }
+            @email{
+                color: documentColors[0],
+                origin: left,
+                position: (8, 92.5),
+                font-size: 2.6%P
+            }
+            @date{
+                color: documentTextSecondary,
+                origin: left,
+                position: (8, 8),
+                font-size: 2.4%P
+            }
+            @version{
+                color: documentTextMuted,
+                origin: right,
+                position: (92, 92.5),
+                font-size: 2.2%P
+            }
+        }
+
+        // Noir background
+        rectangle(background-color: documentBg)
+
+        // Sweeping paths bring movement to the edge without crowding the title.
+        group(position: (62, 0), size: (38, 100), origin: top-left){
+            polygon(points: [(45, 0), (100, 0), (100, 100), (88, 100)], background-color: "#101f38")
+            cubic-curve(from: (10, 0), ctrl1: (92, 20), ctrl2: (4, 57), to: (100, 100), color: "#344d83", stroke: 2)
+            cubic-curve(from: (17, 0), ctrl1: (98, 20), ctrl2: (10, 57), to: (100, 96), color: "#61518e", stroke: 1.2)
+            cubic-curve(from: (24, 0), ctrl1: (100, 20), ctrl2: (16, 57), to: (100, 91), color: documentColors[0], stroke: 0.6)
+            cubic-curve(from: (100, 20), ctrl1: (38, 50), ctrl2: (95, 70), to: (35, 100), color: "#4a6689", stroke: 0.6)
+        }
+
+        // Editorial corner marks (top-left, bottom-right)
+        rectangle(position: (6, 6), size: (5, 0.2), background-color: documentColors[0])
+        rectangle(position: (6, 6), size: (0.2, 5), background-color: documentColors[0])
+        rectangle(position: (89, 94), size: (5, 0.2), background-color: documentColors[0])
+        rectangle(position: (94, 89), size: (0.2, 5), background-color: documentColors[0])
+
+        // Accent rule under subtitle block
+        rectangle(position: (8, 58), size: (12, 0.3), background-color: documentColors[0])
+
+        @(kicker)      text(either("${documentChapter}", "Presentation"))
+        @(title)       text("${documentTitle}")
+        @(subtitle)    text(either("${documentSubtitle}", ""))
+        @(subsubtitle) text(either("${documentSubsubtitle}", ""))
+        @(author)      text(either("${documentAuthor}", ""))
+        @(affiliation) text(either("${documentAuthorAffiliation}", ""))
+        @(email)       text(either("${documentAuthorEmail}", ""))
+        @(date)        text(either("${documentDate}", ""))
+        @(version)     text(either("${documentVersion}", ""))
+        slot
+    }
+}
+
+////////////////////
+// AGENDA SLIDE
+////////////////////
+@define agenda-slide(title){
+    content-slide(title: either("${title}", "Agenda")){
+        styles{
+            @ul-item{
+                margin: (2.8, 0)
+                font-size: 3.4%P
+                text-wrap: wrap
+            }
+            @ol-item{
+                margin: (2.8, 0)
+                font-size: 3.4%P
+                text-wrap: wrap
+            }
+            @ul-bullet{
+                size: 1.8%P
+            }
+            @ol-bullet{
+                font-size: 3.4%P
+            }
+        }
+        slot
+    }
+}
+
+////////////////////
+// CONTENT SLIDE
+////////////////////
+
+@default-body(body, body2a, body2b, body3a, body3b, body3c)
+@define content-slide(title){
+    page{
+        rectangle(background-color: documentBg)
+
+        @define header{
+            group(
+                position: (0, 0),
+                size: (100, 16),
+                origin: top-left
+            ){
+                // Angled edge motif ties content slides to the cover.
+                polygon(points: [(91, 0), (95, 0), (98, 40), (94, 40)], background-color: "#293b78")
+                polygon(points: [(96, 0), (98, 0), (100, 26), (100, 40)], background-color: documentColors[0])
+                // Accent tick + chapter kicker
+                rectangle(position: (3, 30), size: (2.2, 2.5), background-color: documentColors[0])
+                text(
+                    either("${documentChapter}", "${documentTitle}"),
+                    position: (6.5, 32),
+                    origin: left,
+                    font-size: 2.6%P,
+                    font-bold,
+                    color: documentColors[0]
+                )
+
+                // Slide title
+                text(
+                    "${title}",
+                    position: (3, 62),
+                    origin: left,
+                    font-size: 5%P,
+                    font-bold,
+                    color: documentTextPrimary
+                )
+
+                // header hairline
+                rectangle(
+                    position: (0, 98),
+                    size: (100, 0.15),
+                    background-color: documentLine
+                )
+
+                slot
+            }
+        }
+
+        @define footer{
+            group(
+                position: (0, 96),
+                size: (100, 4),
+                origin: top-left
+            ){
+                text(
+                    "${documentTitle}",
+                    position: (3, 50),
+                    origin: left,
+                    font-size: 2.2%P,
+                    color: documentTextMuted
+                )
+                text(
+                    either("${documentDate}", ""),
+                    position: (97, 50),
+                    origin: right,
+                    font-size: 2.2%P,
+                    color: documentTextMuted
+                )
+            }
+        }
+
+        @define body{
+            group(
+                position: (3, 20),
+                size: (94, 74),
+                origin: top-left,
+                font-size: 3.2%P,
+                color: documentTextPrimary
+            ){
+                slot
+            }
+        }
+
+        @define body2a{
+            col(
+                position: (3, 20),
+                size: (45, 74),
+                origin: top-left,
+                font-size: 2.8%P,
+                color: documentTextPrimary
+            ){
+                styles{
+                    @ul-item{
+                        font-size: 2.6%P
+                        margin: (1.4, 0)
+                        text-wrap: wrap
+                    }
+                    @ol-item{
+                        font-size: 2.6%P
+                        margin: (1.4, 0)
+                        text-wrap: wrap
+                    }
+                    @ul-bullet{
+                        size: 1.4%P
+                    }
+                }
+                slot
+            }
+        }
+
+        @define body2b{
+            col(
+                position: (52, 20),
+                size: (45, 74),
+                origin: top-left,
+                font-size: 2.8%P,
+                color: documentTextPrimary
+            ){
+                styles{
+                    @ul-item{
+                        font-size: 2.6%P
+                        margin: (1.4, 0)
+                        text-wrap: wrap
+                    }
+                    @ol-item{
+                        font-size: 2.6%P
+                        margin: (1.4, 0)
+                        text-wrap: wrap
+                    }
+                    @ul-bullet{
+                        size: 1.4%P
+                    }
+                }
+                slot
+            }
+        }
+
+        @define body3a{
+            col(
+                position: (3, 20),
+                size: (29, 74),
+                origin: top-left,
+                font-size: 2.4%P,
+                color: documentTextPrimary
+            ){
+                styles{
+                    @ul-item{
+                        font-size: 2.2%P
+                        margin: (1.2, 0)
+                        text-wrap: wrap
+                    }
+                    @ol-item{
+                        font-size: 2.2%P
+                        margin: (1.2, 0)
+                        text-wrap: wrap
+                    }
+                    @ul-bullet{
+                        size: 1.2%P
+                    }
+                }
+                slot
+            }
+        }
+
+        @define body3b{
+            col(
+                position: (35, 20),
+                size: (29, 74),
+                origin: top-left,
+                font-size: 2.4%P,
+                color: documentTextPrimary
+            ){
+                styles{
+                    @ul-item{
+                        font-size: 2.2%P
+                        margin: (1.2, 0)
+                        text-wrap: wrap
+                    }
+                    @ol-item{
+                        font-size: 2.2%P
+                        margin: (1.2, 0)
+                        text-wrap: wrap
+                    }
+                    @ul-bullet{
+                        size: 1.2%P
+                    }
+                }
+                slot
+            }
+        }
+
+        @define body3c{
+            col(
+                position: (67, 20),
+                size: (29, 74),
+                origin: top-left,
+                font-size: 2.4%P,
+                color: documentTextPrimary
+            ){
+                styles{
+                    @ul-item{
+                        font-size: 2.2%P
+                        margin: (1.2, 0)
+                        text-wrap: wrap
+                    }
+                    @ol-item{
+                        font-size: 2.2%P
+                        margin: (1.2, 0)
+                        text-wrap: wrap
+                    }
+                    @ul-bullet{
+                        size: 1.2%P
+                    }
+                }
+                slot
+            }
+        }
+
+        header()
+        slot
+        footer()
+    }
+}
+
+////////////////////
+// CONCLUSION SLIDE
+////////////////////
+
+@define conclusion-slide(title:""){
+    content-slide(title: either("${title}", "Conclusion")){
+        slot
+    }
+}
+
+////////////////////
+// THANK YOU SLIDE
+////////////////////
+
+@define thankyou-slide(title:""){
+    page{
+        rectangle(background-color: documentBg)
+
+        styles{
+            @kicker{
+                color: documentColors[0],
+                origin: left,
+                position: (8, 26),
+                font-size: 2.8%P,
+                font-family: "SansSerif",
+                font-bold
+            }
+            @thankyou-title{
+                color: documentTextPrimary,
+                origin: left,
+                position: (8, 40),
+                font-size: 8.5%P,
+                font-family: "SansSerif",
+                font-bold
+            }
+            @thankyou-subtitle{
+                color: documentColors[0],
+                origin: left,
+                position: (8, 52),
+                font-size: 4%P,
+                font-family: "SansSerif",
+                font-bold
+            }
+            @thankyou-author{
+                color: documentTextPrimary,
+                origin: left,
+                position: (8, 74),
+                font-size: 3.4%P,
+                font-family: "SansSerif",
+                font-bold
+            }
+            @thankyou-email{
+                color: documentColors[0],
+                origin: left,
+                position: (8, 78.5),
+                font-size: 2.8%P,
+                font-family: "SansSerif"
+            }
+        }
+
+        // Sweeping paths bring movement to the edge without crowding the title.
+        group(position: (62, 0), size: (38, 100), origin: top-left){
+            polygon(points: [(45, 0), (100, 0), (100, 100), (88, 100)], background-color: "#101f38")
+            cubic-curve(from: (10, 0), ctrl1: (92, 20), ctrl2: (4, 57), to: (100, 100), color: "#344d83", stroke: 2)
+            cubic-curve(from: (17, 0), ctrl1: (98, 20), ctrl2: (10, 57), to: (100, 96), color: "#61518e", stroke: 1.2)
+            cubic-curve(from: (24, 0), ctrl1: (100, 20), ctrl2: (16, 57), to: (100, 91), color: documentColors[0], stroke: 0.6)
+            cubic-curve(from: (100, 20), ctrl1: (38, 50), ctrl2: (95, 70), to: (35, 100), color: "#4a6689", stroke: 0.6)
+        }
+
+        // Editorial corner marks, mirrored from the cover
+        rectangle(position: (6, 6), size: (5, 0.2), background-color: documentColors[0])
+        rectangle(position: (6, 6), size: (0.2, 5), background-color: documentColors[0])
+        rectangle(position: (89, 94), size: (5, 0.2), background-color: documentColors[0])
+        rectangle(position: (94, 89), size: (0.2, 5), background-color: documentColors[0])
+
+        // Accent rule
+        rectangle(position: (8, 60), size: (12, 0.3), background-color: documentColors[0])
+
+        @(kicker)            text("Thank You")
+        @(thankyou-title)    text(either("${title}", "Questions?"))
+        @(thankyou-subtitle) text("Let's discuss")
+        @(thankyou-author)   text(either("${documentAuthor}", ""))
+        @(thankyou-email)    text(either("${documentAuthorEmail}", ""))
+        slot
+    }
+}

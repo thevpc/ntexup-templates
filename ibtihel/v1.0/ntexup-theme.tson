@@ -1,1 +1,2 @@
-template(version:"1.0", binaries:"1.1.0.0", recommended:"medium")
+{name, version, binaries, layouts, recommended}
+{ibtihel, "1.0", "1.1.0.0", [small, medium, large], medium}

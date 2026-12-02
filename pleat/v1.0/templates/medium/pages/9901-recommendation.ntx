@@ -1,0 +1,9 @@
+conclusion-slide(title: "Recommendation"){
+    body{
+        group(size: (68, 28)){
+            hint-info(title: "Proposed decision"){
+                text("State what should happen next and who will lead it.")
+            }
+        }
+    }
+}

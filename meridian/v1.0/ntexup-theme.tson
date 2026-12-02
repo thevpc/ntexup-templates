@@ -1,1 +1,2 @@
-template(version:"1.0", binaries:"1.2.0.0", recommended:"medium")
+{name, version, binaries, layouts, recommended}
+{meridian, "1.0", "1.2.0.0", [small, medium, large], medium}

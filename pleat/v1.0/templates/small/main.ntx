@@ -1,0 +1,50 @@
+documentTitle = "Project Brief"
+documentSubtitle = "Scope, evidence, and next steps"
+documentAuthor = "Your Name"
+documentAuthorEmail = "you@example.com"
+documentAuthorAffiliation = "Your Team"
+
+include("${template.templateUrl}")
+
+cover-slide()
+
+agenda-slide(title: "Agenda"){
+    ol{
+        ¶ Define the objective
+        ¶ Review the evidence
+        ¶ Agree on next steps
+    }
+}
+
+content-slide(title: "Evidence and next steps"){
+    body2a{
+        group{
+            kicker("Evidence")
+            ul(position: (0, 12), size: (100, 88), origin: top-left){
+                ¶ Summarize the strongest observation.
+                ¶ Include a supporting figure or source.
+            }
+        }
+    }
+    body2b{
+        group{
+            kicker("Next steps")
+            ul(position: (0, 12), size: (100, 88), origin: top-left){
+                ¶ Name the decision the audience can make.
+                ¶ Assign an owner and a due date.
+            }
+        }
+    }
+}
+
+conclusion-slide(title: "Recommendation"){
+    body{
+        group(size: (68, 28)){
+            hint-info(title: "Proposed decision"){
+                text("State what should happen next and who will lead it.")
+            }
+        }
+    }
+}
+
+thankyou-slide()
