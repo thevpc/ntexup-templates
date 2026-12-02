@@ -1,0 +1,3 @@
+@name("atelier")@binaries("1.2.0.0")"small"
+@name("atelier")@binaries("1.2.0.0")"large"
+@name("atelier")@recommended()@binaries("1.2.0.0")"medium"
