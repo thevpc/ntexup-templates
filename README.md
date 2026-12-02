@@ -21,27 +21,45 @@ All templates here are provided in `.ntx` format, ready to be used directly with
 
 Install `ntexup` from the main repository.
 
-In your `main.ntx` file, just add the following line to include a theme:
+In your `main.ntx` file, declare the repository and the theme:
 
 ```tson
-include("github://thevpc/ntexup-templates/classic/v1.0/theme")
+theme-repositories(
+    default
+)
+
+theme("classic:medium#1.0")
 ```
 
-You can change the theme name (here classic) to one of the available themes:
+The `default` alias points at `github://thevpc/ntexup-templates`. You can change
+the theme name (here `classic`) to one of the available themes:
 
 - classic
 - eniso
 - meridian
+- ibtihel
 
-You can customize the theme by setting variables in your `main.ntx`, for example:
+`theme(...)` uses the `name:layout#version` shape. The layout is used when
+scaffolding a project with `new`; rendering only needs the name and version.
+
+You can customize the theme by setting variables in your `main.ntx` before the
+`theme(...)` declaration:
 
 ```tson
 documentColorAccent = 0
 themeShowPalette = true
-include("github://thevpc/ntexup-templates/classic/v1.0/theme")
+
+theme("classic:medium#1.0")
 ```
 
-Replace `classic` in the include path with `eniso` or `meridian` to switch themes. `documentColorAccent` accepts an index from 0 to 11.
+`documentColorAccent` accepts an index from 0 to 11.
+
+For a portable deck, vendor the theme and every external asset:
+
+```bash
+nuts ntexup normalize .
+nuts ntexup portable .
+```
 
 ## Creating New Projects from Scratch
 You can create a new project from scratch using the ntexup command-line tool.
@@ -72,6 +90,46 @@ Note that you can always edit the .ntx files and choose another template; these 
 
 Note also that you can choose templates from themes other than classic.
 
+
+## Repository Format
+
+`ntexup-repository.tson` caches all selection data in one read. It uses a
+table fragment: the first row is the header, the following rows are data.
+
+```tson
+{name, version, binaries, layouts, recommended}
+{classic, "1.0", "1.2.0.0", [small, medium, large], medium}
+{eniso, "1.0", "1.2.0.0", [small, medium, large], medium}
+{ibtihel, "1.0", "1.1.0.0", [small, medium, large], medium}
+{meridian, "1.0", "1.2.0.0", [small, medium, large], medium}
+```
+
+`nuts ntexup build-repo .` also derives one compatibility-filtered index for
+each binary version referenced by the themes:
+
+```text
+ntexup-repository-1.2.0.0.tson
+ntexup-repository-1.1.0.0.tson
+```
+
+The named `theme(name:..., layouts:..., ...)` form is still accepted. The theme
+version file remains the source from which the compact index is generated:
+
+```tson
+theme(
+    name: "classic"
+    version: "1.0"
+    binaries: "1.2.0.0"
+    layouts: [small, medium, large]
+    recommended: "medium"
+)
+```
+
+If an index omits `layouts`, the loader falls back to `ntexup-theme.tson` and
+then to the folders under `templates/`. Run `nuts ntexup build-repo .` after
+changing a theme so the main and per-binary indexes are regenerated. Legacy
+per-layout `template(...)` repository entries are still supported, and
+`nuts ntexup build-repo .` rewrites them into this format.
 
 ## Related Repositories
 

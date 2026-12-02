@@ -1,1 +1,7 @@
-template(version:"1.0", binaries:"1.2.0.0", recommended:"medium")
+theme(
+    name: "eniso"
+    version: "1.0"
+    binaries: "1.2.0.0"
+    layouts: [small, medium, large]
+    recommended: "medium"
+)

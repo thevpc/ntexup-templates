@@ -1,0 +1,4 @@
+{name, version, binaries, layouts, recommended}
+{classic, "1.0", "1.2.0.0", [small, medium, large], medium}
+{eniso, "1.0", "1.2.0.0", [small, medium, large], medium}
+{meridian, "1.0", "1.2.0.0", [small, medium, large], medium}
