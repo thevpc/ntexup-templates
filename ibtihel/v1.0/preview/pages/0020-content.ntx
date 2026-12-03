@@ -1,0 +1,5 @@
+content-slide(title:"Math", variant:5){
+    body{
+        eq("\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt{\pi}", at:center)
+    }
+}

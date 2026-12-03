@@ -1,0 +1,21 @@
+content-slide(title:"Math and callouts"){
+    body2a{
+        definition("Gaussian integral"){
+            eq("\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt{\pi}", font-size:3.2%P)
+        }
+        theorem("Euler"){
+            eq("e^{i\pi} + 1 = 0", font-size:3.2%P)
+        }
+    }
+    body2b{
+        hint-info("Information"){
+            text("Callouts follow the theme palette.")
+        }
+        hint-warning("Warning"){
+            text("Switch themes without editing slides.")
+        }
+        hint-success("Success"){
+            text("Rendered headless by build-repo.")
+        }
+    }
+}

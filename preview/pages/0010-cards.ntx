@@ -1,0 +1,30 @@
+content-slide(title:"Components at a glance"){
+    body{
+        grid(3, 2, rows-weight:[1.2, 1]){
+            card(accentColor:documentColors[0]){
+                kicker("WRITE")
+                ul{
+                    • "Plain-text slides"
+                    • "Readable diffs"
+                }
+            }
+            card(accentColor:documentColors[1]){
+                kicker("STYLE")
+                ul{
+                    • "Shared components"
+                    • "One-line themes"
+                }
+            }
+            card(accentColor:documentColors[2]){
+                kicker("RENDER")
+                ul{
+                    • "PDF, HTML, PNG"
+                    • "Live viewer"
+                }
+            }
+            stat("12", "accent palettes", accentColor:documentColors[0])
+            stat("3", "layouts", accentColor:documentColors[1])
+            stat("98%", "less clicking", accentColor:documentColors[2])
+        }
+    }
+}

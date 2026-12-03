@@ -1,0 +1,29 @@
+content-slide(title:"Charts and diagrams"){
+    body2a{
+        plot2d(x:dtimes(-6, 6, 200)){
+            area{
+                f(x):"sin(x)*exp(-x*x/12)"
+                title:"signal"
+                color:documentColors[0]
+            }
+            curve{
+                f(x):"cos(x)*exp(-x*x/20)"
+                title:"reference"
+                color:documentColors[1]
+                stroke:2
+            }
+        }
+    }
+    body2b{
+        group{
+            rectangle(name:"a", position:(20, 25), origin:center, size:(34, 18), round-corner:3,
+                background-color:documentColors[0]){ text("Write", at:center, color:white, font-bold) }
+            rectangle(name:"b", position:(78, 50), origin:center, size:(34, 18), round-corner:3,
+                background-color:documentColors[1]){ text("Render", at:center, color:white, font-bold) }
+            rectangle(name:"c", position:(20, 75), origin:center, size:(34, 18), round-corner:3,
+                background-color:documentColors[2]){ text("Share", at:center, color:white, font-bold) }
+            connector(from:"a@right", to:"b@top", route:"rounded", end-arrow:triangle-full(), stroke:2, color:documentColors[0])
+            connector(from:"b@bottom", to:"c@right", route:"rounded", end-arrow:triangle-full(), stroke:2, color:documentColors[1])
+        }
+    }
+}

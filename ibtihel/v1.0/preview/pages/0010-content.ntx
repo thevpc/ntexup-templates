@@ -1,0 +1,9 @@
+content-slide(title:"Overview"){
+    body{
+        ul{
+            • "Plain-text slides"
+            • "Shared components"
+            • "PDF, HTML and PNG output"
+        }
+    }
+}
