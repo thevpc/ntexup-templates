@@ -69,7 +69,7 @@ styles{
     source{
         font-size : 1.85%P,
         font-family : "monospaced",
-        source-primary-color: documentTextPrimary
+        source-primary-color: documentColors // primary1..6: node, control, property, value, theme component, user component
         source-keyword-color: documentColors[0]
         source-entity-color: "#296b85"
         source-action-color: "#595a98"
@@ -104,7 +104,7 @@ styles{
 
         // fenced code inside `text` uses the standalone syntax palette
         source-code-font-family: "monospaced"
-        source-primary-color: documentTextPrimary
+        source-primary-color: documentColors // primary1..6: node, control, property, value, theme component, user component
         source-keyword-color: documentColors[0]
         source-entity-color: "#296b85"
         source-action-color: "#595a98"

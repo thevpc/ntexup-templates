@@ -85,7 +85,7 @@ styles{
     source{
         font-size : 3.2%P,
         font-family : "monospaced",
-        source-primary-color: "#f8fafc"
+        source-primary-color: ["#7dd3fc", "#f9a8d4", "#a5b4fc", "#fde68a", "#5eead4", "#c4b5fd"] // primary1..6: node, control, property, value, theme component, user component
         source-keyword-color: "#38bdf8"
         source-entity-color: "#7dd3fc"
         source-action-color: "#93c5fd"
@@ -120,7 +120,7 @@ styles{
 
         // fenced code inside `text` has no dark backdrop: light-background palette
         source-code-font-family: "monospaced"
-        source-primary-color: "#0f172a"
+        source-primary-color: ["#0e7490", "#be185d", "#4338ca", "#a16207", "#0f766e", "#6d28d9"] // primary1..6: node, control, property, value, theme component, user component
         source-keyword-color: "#0369a1"
         source-entity-color: "#4338ca"
         source-action-color: "#0284c7"

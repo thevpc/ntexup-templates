@@ -105,7 +105,7 @@ styles{
     source{
         font-size : 2.3%P,
         font-family : "monospaced",
-        source-primary-color: "#e8eaf2"
+        source-primary-color: ["#7dd3fc", "#f9a8d4", "#a5b4fc", "#fde68a", "#5eead4", "#c4b5fd"] // primary1..6: node, control, property, value, theme component, user component
         source-keyword-color: "#8ab4ff"
         source-entity-color: "#7dd3fc"
         source-action-color: "#a5b4fc"
@@ -139,7 +139,7 @@ styles{
     text{
         text-wrap: wrap
         source-code-font-family: "monospaced"
-        source-primary-color: "#14161c"
+        source-primary-color: ["#0e7490", "#be185d", "#4338ca", "#a16207", "#0f766e", "#6d28d9"] // primary1..6: node, control, property, value, theme component, user component
         source-keyword-color: "#3730a3"
         source-entity-color: "#4338ca"
         source-action-color: "#0e7490"
