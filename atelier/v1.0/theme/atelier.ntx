@@ -602,13 +602,37 @@ styles{
     }
 }
 
+@define section-slide(title, number:"", subtitle:""){
+    page{
+        rectangle(background-color: documentBg)
+        rectangle(position: (78, 0), size: (22, 100), background-color: documentSurfaceAlt)
+        rectangle(position: (78, 0), size: (0.25, 100), background-color: documentColors[0])
+
+        // Editorial corner marks (top-left, bottom-right)
+        rectangle(position: (6, 6), size: (5, 0.2), background-color: documentColors[0])
+        rectangle(position: (6, 6), size: (0.2, 5), background-color: documentColors[0])
+        rectangle(position: (89, 94), size: (5, 0.2), background-color: documentColors[0])
+        rectangle(position: (94, 89), size: (0.2, 5), background-color: documentColors[0])
+
+        text("${number}", position: (89, 50), origin: center, font-size: 10%P, font-bold, font-family: "SansSerif", color: documentColors[0])
+        group(position: (8, 33), size: (66, 19), origin: top-left){
+            text("${title}", position: (0, 100), origin: bottom-left, font-size: 6.5%P, font-bold, font-family: "SansSerif", color: documentTextPrimary, text-wrap: wrap)
+        }
+        text("${subtitle}", position: (8, 56), size: (66, 17), origin: top-left, font-size: 3%P, color: documentTextSecondary, text-wrap: wrap)
+        slot
+    }
+}
+
 ////////////////////
 // CONTENT SLIDE
 ////////////////////
 
 @default-body(body, body2a, body2b, body3a, body3b, body3c)
-@define content-slide(title){
-    page{
+@define content-slide(title, number:"", subtitle:""){
+    if(number!="" || subtitle!=""){
+        section-slide(title:title, number:number, subtitle:subtitle){ slot }
+    }
+    if(number=="" && subtitle==""){ page{
         rectangle(background-color: documentBg)
 
         @define header{
@@ -822,7 +846,7 @@ styles{
         header()
         slot
         footer()
-    }
+    }}
 }
 
 ////////////////////

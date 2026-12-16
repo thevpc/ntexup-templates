@@ -602,8 +602,11 @@ styles{
 ////////////////////
 
 @default-body(body, body2a, body2b, body3a, body3b, body3c)
-@define content-slide(title, section:""){
-    page{
+@define content-slide(title, section:"", number:"", subtitle:""){
+    if(number!="" || subtitle!=""){
+        section-slide(title:title, number:number, subtitle:subtitle){ slot }
+    }
+    if(number=="" && subtitle==""){ page{
         rectangle(background-color: documentBg)
         // faint glow in the corner and an accent segment on the header rule
         circle(position: (100, 0), size: (34, 34), origin: center, background-color: "#8ea2ff0d")
@@ -769,7 +772,7 @@ styles{
         header()
         slot
         footer()
-    }
+    }}
 }
 
 ////////////////////

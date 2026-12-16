@@ -366,6 +366,21 @@ styles{
     }
 }
 
+@define section-slide(title, number:"", subtitle:""){
+    page{
+        rectangle(background-color: "#ffffff")
+        polygon(points: [(70, 60), (100, 60), (100, 95), (62, 95)], background-color: documentColors[1])
+        polygon(points: [(80, 0), (100, 0), (100, 90), (60, 90)], background-color: documentColors[2])
+        polygon(points: [(76, 0), (81, 0), (74, 30), (69, 30)], background-color: documentColors[1])
+        text("${number}", position: (8, 23), origin: left, font-size: 10%P, font-bold, font-family: Monospaced, color: documentColors[2])
+        group(position: (8, 33), size: (52, 19), origin: top-left){
+            text("${title}", position: (0, 100), origin: bottom-left, font-size: 6.5%P, font-bold, font-family: Monospaced, color: documentColors[1], text-wrap: wrap)
+        }
+        text("${subtitle}", position: (8, 56), size: (52, 17), origin: top-left, font-size: 3%P, color: documentColors[3], text-wrap: wrap)
+        slot
+    }
+}
+
 ////////////////////
 // CONTENT SLIDE
 ////////////////////
@@ -374,8 +389,11 @@ styles{
  *
  */
 @default-body(body)
-@define content-slide(title,variant:1){
-    page{
+@define content-slide(title,variant:1, number:"", subtitle:""){
+    if(number!="" || subtitle!=""){
+        section-slide(title:title, number:number, subtitle:subtitle){ slot }
+    }
+    if(number=="" && subtitle==""){ page{
           validVariant=((either(variant,1)%14)+1)
           titleColor=documentColors[3]
 
@@ -483,7 +501,7 @@ styles{
               }
           }
           slot
-    }
+    }}
 }
 
 ////////////////////

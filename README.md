@@ -77,6 +77,22 @@ theme("classic#1.0")
 
 `documentColorAccent` accepts an index from 0 to 11.
 
+### Section slides
+
+Every theme includes a section divider. Only `title` is required. Quote the
+number to keep leading zeros.
+
+```tson
+section-slide(
+    title: "Tooling and infrastructure",
+    number: "01",
+    subtitle: "How three teams share one codebase across two toolchains."
+)
+```
+
+`content-slide` also selects this layout when you supply a nonempty `number`
+or `subtitle`. Omit both for an ordinary content page with a body.
+
 ### Using Pleat
 
 Set your document title and author details before the theme declaration. To

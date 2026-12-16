@@ -557,7 +557,7 @@ styles{
         rectangle(background-color: themeInk)
         circle(position: (86, 30), size: (56, 56), origin: center, background-color: themeArtA)
         circle(position: (94, 70), size: (30, 30), origin: center, background-color: themeArtB)
-        text("${number}", position: (8, 34), origin: left, font-size: 12%P, font-bold, font-family: themeTitleFont, color: documentColors[0])
+        text("${number}", position: (8, 34), origin: left, font-size: 12%P, font-bold, font-family: themeTitleFont, color: themeOnInk)
         rectangle(position: (8, 50), size: (8, 0.5), origin: left, background-color: documentColors[0])
         text("${title}", position: (8, 60), origin: left, font-size: 6%P, font-bold, font-family: themeTitleFont, color: themeOnInk)
         text("${subtitle}", position: (8, 69), origin: left, font-size: 2.6%P, color: themeOnInkMuted)
@@ -596,8 +596,11 @@ styles{
 ////////////////////
 
 @default-body(body, body2a, body2b, body3a, body3b, body3c)
-@define content-slide(title, section:""){
-    page{
+@define content-slide(title, section:"", number:"", subtitle:""){
+    if(number!="" || subtitle!=""){
+        section-slide(title:title, number:number, subtitle:subtitle){ slot }
+    }
+    if(number=="" && subtitle==""){ page{
         rectangle(background-color: documentBg)
         // left accent spine
         rectangle(position: (0, 0), size: (0.5, 100), origin: top-left, background-color: documentColors[0])
@@ -762,7 +765,7 @@ styles{
         header()
         slot
         footer()
-    }
+    }}
 }
 
 ////////////////////

@@ -608,13 +608,35 @@ styles{
     }
 }
 
+@define section-slide(title, number:"", subtitle:""){
+    page{
+        rectangle(background-color: documentBg)
+        group(position: (62, 0), size: (38, 100), origin: top-left){
+            polygon(points: [(45, 0), (100, 0), (100, 100), (88, 100)], background-color: "#101f38")
+            cubic-curve(from: (10, 0), ctrl1: (92, 20), ctrl2: (4, 57), to: (100, 100), color: "#344d83", stroke: 2)
+            cubic-curve(from: (17, 0), ctrl1: (98, 20), ctrl2: (10, 57), to: (100, 96), color: "#61518e", stroke: 1.2)
+            cubic-curve(from: (24, 0), ctrl1: (100, 20), ctrl2: (16, 57), to: (100, 91), color: documentColors[0], stroke: 0.6)
+            cubic-curve(from: (100, 20), ctrl1: (38, 50), ctrl2: (95, 70), to: (35, 100), color: "#4a6689", stroke: 0.6)
+        }
+        text("${number}", position: (8, 29), origin: left, font-size: 10%P, font-bold, font-family: "SansSerif", color: documentColors[0])
+        group(position: (8, 33), size: (56, 19), origin: top-left){
+            text("${title}", position: (0, 100), origin: bottom-left, font-size: 6.5%P, font-bold, font-family: "SansSerif", color: documentTextPrimary, text-wrap: wrap)
+        }
+        text("${subtitle}", position: (8, 56), size: (56, 17), origin: top-left, font-size: 3%P, color: documentTextSecondary, text-wrap: wrap)
+        slot
+    }
+}
+
 ////////////////////
 // CONTENT SLIDE
 ////////////////////
 
 @default-body(body, body2a, body2b, body3a, body3b, body3c)
-@define content-slide(title){
-    page{
+@define content-slide(title, number:"", subtitle:""){
+    if(number!="" || subtitle!=""){
+        section-slide(title:title, number:number, subtitle:subtitle){ slot }
+    }
+    if(number=="" && subtitle==""){ page{
         rectangle(background-color: documentBg)
 
         @define header{
@@ -831,7 +853,7 @@ styles{
         header()
         slot
         footer()
-    }
+    }}
 }
 
 ////////////////////

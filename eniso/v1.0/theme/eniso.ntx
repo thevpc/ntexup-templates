@@ -608,8 +608,11 @@ styles{
 ////////////////////
 
 @default-body(body, body2a, body2b, body3a, body3b, body3c)
-@define content-slide(title, section:""){
-    page{
+@define content-slide(title, section:"", number:"", subtitle:""){
+    if(number!="" || subtitle!=""){
+        section-slide(title:title, number:number, subtitle:subtitle){ slot }
+    }
+    if(number=="" && subtitle==""){ page{
         rectangle(background-color: documentBg)
         // institutional top band and logo
         rectangle(position: (0, 0), size: (100, 0.9), origin: top-left, background-color: themeInk)
@@ -775,7 +778,7 @@ styles{
         header()
         slot
         footer()
-    }
+    }}
 }
 
 ////////////////////

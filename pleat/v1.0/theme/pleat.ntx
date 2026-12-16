@@ -483,9 +483,26 @@ styles{
 }
 
 
-@default-body(body, body2a, body2b, body3a, body3b, body3c)
-@define content-slide(title){
+@define section-slide(title, number:"", subtitle:""){
     page{
+        rectangle(background-color: pleatInk)
+        image("art/cover.svg", at: center, size: (100, 100))
+
+        text("${number}", position: (6, 22), origin: left, font-size: 10%P, font-bold, font-family: "Serif", color: pleatPeach)
+        group(position: (6, 33), size: (47, 19), origin: top-left){
+            text("${title}", position: (0, 100), origin: bottom-left, font-size: 6.5%P, font-bold, font-family: "Serif", color: pleatPaper, text-wrap: wrap)
+        }
+        text("${subtitle}", position: (6, 56), size: (47, 17), origin: top-left, font-size: 3%P, color: pleatBlush, text-wrap: wrap)
+        slot
+    }
+}
+
+@default-body(body, body2a, body2b, body3a, body3b, body3c)
+@define content-slide(title, number:"", subtitle:""){
+    if(number!="" || subtitle!=""){
+        section-slide(title:title, number:number, subtitle:subtitle){ slot }
+    }
+    if(number=="" && subtitle==""){ page{
         rectangle(background-color: documentBg)
 
         @define header{
@@ -660,7 +677,7 @@ styles{
         header()
         slot
         footer()
-    }
+    }}
 }
 
 
