@@ -11,6 +11,9 @@ import(
     "shapes2d"
     "shapes3d"
     "plot2d"
+    "chart"
+    "architecture"
+    "circuit"
     "presenters"
     "latex"
 )
