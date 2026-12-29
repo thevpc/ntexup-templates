@@ -61,6 +61,19 @@ documentColors:=arrayLeftRotate([
     "#1e293b"  // 11: slate
 ], either(documentColorAccent, 0))
 
+// Reading direction of the document. Set documentDir = "rtl" in main.ntx (before the theme) for
+// right-to-left languages: the page gets dir:rtl and content-slide mirrors its header, accent
+// spine, footer and multi-column bodies. themeFlip is 1 when mirrored.
+documentDir:="ltr"
+themeFlip:=0
+themeStart:="left"
+themeEnd:="right"
+if(documentDir=="rtl"){
+    themeFlip=1
+    themeStart="right"
+    themeEnd="left"
+}
+
 // Surfaces & text
 documentBg:="#fafaf7"            // warm paper
 documentSurface:="#ffffff"       // cards
@@ -509,8 +522,8 @@ styles{
 
 // Footer: document identity left, date right, on the shared page grid.
 @define footer(){
-    text("${documentTitle}", position: (6, 95.6), origin: left, font-size: 1.8%P, font-bold, color: documentTextMuted)
-    text(either("${documentDate}", ""), position: (94, 95.6), origin: right, font-size: 1.8%P, color: documentTextMuted)
+    text("${documentTitle}", position: (6 + themeFlip*88, 95.6), origin: themeStart, font-size: 1.8%P, font-bold, color: documentTextMuted)
+    text(either("${documentDate}", ""), position: (94 - themeFlip*88, 95.6), origin: themeEnd, font-size: 1.8%P, color: documentTextMuted)
 }
 
 // The ink panel art shared by cover, section and closing slides.
@@ -603,26 +616,26 @@ styles{
     if(number!="" || subtitle!=""){
         section-slide(title:title, number:number, subtitle:subtitle){ slot }
     }
-    if(number=="" && subtitle==""){ page{
+    if(number=="" && subtitle==""){ page(dir: documentDir){
         rectangle(background-color: documentBg)
         // left accent spine
-        rectangle(position: (0, 0), size: (0.5, 100), origin: top-left, background-color: documentColors[0])
+        rectangle(position: (themeFlip*100, 0), size: (0.5, 100), origin: (themeStart, "top"), background-color: documentColors[0])
 
         @define header{
             group(position: (0, 0), size: (100, 100), origin: top-left){
-                rectangle(position: (6, 6), size: (1.8, 0.45), origin: left, background-color: documentColors[0])
+                rectangle(position: (6 + themeFlip*88, 6), size: (1.8, 0.45), origin: themeStart, background-color: documentColors[0])
                 text(
                     either("${section}", either("${documentChapter}", "${documentTitle}")),
-                    position: (8.6, 6),
-                    origin: left,
+                    position: (8.6 + themeFlip*82.8, 6),
+                    origin: themeStart,
                     font-size: 2%P,
                     font-bold,
                     color: documentColors[0]
                 )
                 text(
                     "${title}",
-                    position: (6, 11.4),
-                    origin: left,
+                    position: (6 + themeFlip*88, 11.4),
+                    origin: themeStart,
                     font-size: 5.2%P,
                     font-bold,
                     font-family: themeTitleFont,
@@ -647,7 +660,7 @@ styles{
 
         @define body2a{
             col(
-                position: (6, 19),
+                position: (6 + themeFlip*46, 19),
                 size: (42, 73),
                 origin: top-left,
                 font-size: 3%P,
@@ -671,7 +684,7 @@ styles{
 
         @define body2b{
             col(
-                position: (52, 19),
+                position: (52 - themeFlip*46, 19),
                 size: (42, 73),
                 origin: top-left,
                 font-size: 3%P,
@@ -695,7 +708,7 @@ styles{
 
         @define body3a{
             col(
-                position: (6, 19),
+                position: (6 + themeFlip*61, 19),
                 size: (27, 73),
                 origin: top-left,
                 font-size: 2.6%P,
@@ -743,7 +756,7 @@ styles{
 
         @define body3c{
             col(
-                position: (67, 19),
+                position: (67 - themeFlip*61, 19),
                 size: (27, 73),
                 origin: top-left,
                 font-size: 2.6%P,
