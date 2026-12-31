@@ -144,7 +144,7 @@ styles{
         padding: (1%P, 0.6%P)
     }
 
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         background-color: documentBg
     }
 
@@ -312,6 +312,15 @@ styles{
 ////////////////////
 // COMPONENTS
 ////////////////////
+
+// Reading direction. Set documentDir = "rtl" in main.ntx, before the theme, for right-to-left languages:
+// every page then gets dir:rtl and mirror-position, so the header, footer, art and column slots of the
+// slides flip as a whole (wrap content that must stay as written in group(mirror: false) { ... }).
+documentDir:="ltr"
+themeMirror:=false
+if(documentDir=="rtl"){
+    themeMirror=true
+}
 
 @define image-fig(src, title:"", legend:"", at:center, size:30){
     @(img) group(at: at, size: size){
@@ -543,7 +552,7 @@ styles{
 ////////////////////
 
 @define cover-slide(){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
         eniso-frame()
         eniso-masthead()
@@ -569,7 +578,7 @@ styles{
 ////////////////////
 
 @define section-slide(title, number:"", subtitle:""){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: themeInk)
         rectangle(position: (95.7, 0), size: (0.5, 100), origin: top-left, background-color: themeAccent)
         text("${number}", position: (8, 36), origin: left, font-size: 11%P, font-bold, font-family: themeTitleFont, color: themeOnInkMuted)
@@ -615,7 +624,7 @@ styles{
     if(number!="" || subtitle!=""){
         section-slide(title:title, number:number, subtitle:subtitle){ slot }
     }
-    if(number=="" && subtitle==""){ page{
+    if(number=="" && subtitle==""){ page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
         // institutional top band and logo
         rectangle(position: (0, 0), size: (100, 0.9), origin: top-left, background-color: themeInk)
@@ -799,7 +808,7 @@ styles{
 ////////////////////
 
 @define thankyou-slide(title:"", subtitle:"Questions & discussion", author:""){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
         eniso-frame()
         eniso-masthead()

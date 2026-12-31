@@ -117,7 +117,7 @@ styles{
         padding: (0.8%P, 0.4%P)
     }
 
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         background-color: documentBg
     }
 
@@ -292,6 +292,15 @@ styles{
 ////////////////////
 // COMPONENTS
 ////////////////////
+
+// Reading direction. Set documentDir = "rtl" in main.ntx, before the theme, for right-to-left languages:
+// every page then gets dir:rtl and mirror-position, so the header, footer, art and column slots of the
+// slides flip as a whole (wrap content that must stay as written in group(mirror: false) { ... }).
+documentDir:="ltr"
+themeMirror:=false
+if(documentDir=="rtl"){
+    themeMirror=true
+}
 
 @define image-fig(src, title:"", legend:"", at:center, size:30){
     @(img) group(at: at, size: size){
@@ -484,7 +493,7 @@ styles{
 ////////////////////
 
 @define cover-slide(){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         styles{
             @kicker{
                 color: documentColors[0],
@@ -606,7 +615,7 @@ styles{
 }
 
 @define section-slide(title, number:"", subtitle:""){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
         rectangle(position: (78, 0), size: (22, 100), background-color: documentSurfaceAlt)
         rectangle(position: (78, 0), size: (0.25, 100), background-color: documentColors[0])
@@ -635,7 +644,7 @@ styles{
     if(number!="" || subtitle!=""){
         section-slide(title:title, number:number, subtitle:subtitle){ slot }
     }
-    if(number=="" && subtitle==""){ page{
+    if(number=="" && subtitle==""){ page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
 
         @define header{
@@ -867,7 +876,7 @@ styles{
 ////////////////////
 
 @define thankyou-slide(title:""){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
 
         styles{

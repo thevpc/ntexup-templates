@@ -98,7 +98,7 @@ styles{
         padding: (0.8%P, 0.4%P)
     }
 
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         background-color: documentBg
     }
 
@@ -268,6 +268,15 @@ styles{
     }
 }
 
+
+// Reading direction. Set documentDir = "rtl" in main.ntx, before the theme, for right-to-left languages:
+// every page then gets dir:rtl and mirror-position, so the header, footer, art and column slots of the
+// slides flip as a whole (wrap content that must stay as written in group(mirror: false) { ... }).
+documentDir:="ltr"
+themeMirror:=false
+if(documentDir=="rtl"){
+    themeMirror=true
+}
 
 @define image-fig(src, title:"", legend:"", at:center, size:30){
     @(img) group(at: at, size: size){
@@ -487,9 +496,9 @@ styles{
 
 
 @define section-slide(title, number:"", subtitle:""){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: pleatInk)
-        image("art/cover.svg", at: center, size: (100, 100))
+        image("art/cover.svg", flip-x: themeMirror, at: center, size: (100, 100))
 
         text("${number}", position: (6, 22), origin: left, font-size: 10%P, font-bold, font-family: "Serif", color: pleatPeach)
         group(position: (6, 33), size: (47, 19), origin: top-left){
@@ -505,7 +514,7 @@ styles{
     if(number!="" || subtitle!=""){
         section-slide(title:title, number:number, subtitle:subtitle){ slot }
     }
-    if(number=="" && subtitle==""){ page{
+    if(number=="" && subtitle==""){ page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
 
         @define header{
@@ -515,7 +524,7 @@ styles{
                 text("${title}", position: (0, 37), size: (93, 61), origin: top-left,
                      font-family: "Serif", font-size: 5.2%P, color: documentTextPrimary)
                 rectangle(position: (0, 100), size: (100, 0.16%P), origin: bottom-left, background-color: documentLine)
-                polygon(points: [(96, 100), (98.2, 100), (100, 69), (97.8, 69)], background-color: documentColors[0])
+                polygon(flip-x: themeMirror, points: [(96, 100), (98.2, 100), (100, 69), (97.8, 69)], background-color: documentColors[0])
                 slot
             }
         }
@@ -692,8 +701,8 @@ styles{
 
 // The artwork fills the page. The left side holds the cover's title and metadata.
 @define cover-slide(){
-    page(background-color: pleatInk){
-        image("art/cover.svg", at: center, size: (100, 100))
+    page(dir: documentDir, mirror-position: themeMirror, background-color: pleatInk){
+        image("art/cover.svg", flip-x: themeMirror, at: center, size: (100, 100))
 
         rectangle(position: (6, 9), size: (3.6, 0.45), background-color: pleatPeach)
         text(either("${documentSubsubtitle}", "${documentChapter}"), position: (6, 13), size: (49, 5), origin: top-left,
@@ -717,8 +726,8 @@ styles{
 }
 
 @define thankyou-slide(title:""){
-    page(background-color: pleatInk){
-        image("art/closing.svg", at: center, size: (100, 100))
+    page(dir: documentDir, mirror-position: themeMirror, background-color: pleatInk){
+        image("art/closing.svg", flip-x: themeMirror, at: center, size: (100, 100))
 
         rectangle(position: (49, 27), size: (3.6, 0.45), background-color: pleatPeach)
         text("${documentTitle}", position: (49, 31), size: (44, 5), origin: top-left,

@@ -114,7 +114,7 @@ styles{
         padding: (1%P, 0.5%P)
     }
 
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         background-color: documentBg
     }
 
@@ -264,6 +264,15 @@ styles{
 ////////////////////
 // COMPONENTS
 ////////////////////
+
+// Reading direction. Set documentDir = "rtl" in main.ntx, before the theme, for right-to-left languages:
+// every page then gets dir:rtl and mirror-position, so the header, footer, art and column slots of the
+// slides flip as a whole (wrap content that must stay as written in group(mirror: false) { ... }).
+documentDir:="ltr"
+themeMirror:=false
+if(documentDir=="rtl"){
+    themeMirror=true
+}
 
 @define image-fig(src, title:"", legend:"", at:center, size:30){
     @(img) group(at: at, size: size){
@@ -472,7 +481,7 @@ styles{
 ////////////////////
 
 @define cover-slide(){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         styles{
             @cover-kicker{
                 color: documentTextMuted,
@@ -586,7 +595,7 @@ styles{
 }
 
 @define section-slide(title, number:"", subtitle:""){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
         rectangle(position: (8, 36), size: (84, 0.14), background-color: documentLine)
         rectangle(position: (8, 36), size: (7, 0.35), background-color: documentColors[0])
@@ -608,7 +617,7 @@ styles{
     if(number!="" || subtitle!=""){
         section-slide(title:title, number:number, subtitle:subtitle){ slot }
     }
-    if(number=="" && subtitle==""){ page{
+    if(number=="" && subtitle==""){ page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
 
         @define header{
@@ -809,7 +818,7 @@ styles{
 ////////////////////
 
 @define thankyou-slide(title:"", subtitle:"Questions & Discussion"){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         styles{
             @thankyou-kicker{
                 color: documentTextMuted,

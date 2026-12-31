@@ -117,7 +117,7 @@ styles{
         padding: (0.8%P, 0.4%P)
     }
 
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         background-color: documentBg
     }
 
@@ -292,6 +292,15 @@ styles{
 ////////////////////
 // COMPONENTS
 ////////////////////
+
+// Reading direction. Set documentDir = "rtl" in main.ntx, before the theme, for right-to-left languages:
+// every page then gets dir:rtl and mirror-position, so the header, footer, art and column slots of the
+// slides flip as a whole (wrap content that must stay as written in group(mirror: false) { ... }).
+documentDir:="ltr"
+themeMirror:=false
+if(documentDir=="rtl"){
+    themeMirror=true
+}
 
 @define image-fig(src, title:"", legend:"", at:center, size:30){
     @(img) group(at: at, size: size){
@@ -484,7 +493,7 @@ styles{
 ////////////////////
 
 @define cover-slide(){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         styles{
             @kicker{
                 color: documentColors[0],
@@ -555,11 +564,11 @@ styles{
 
         // Sweeping paths bring movement to the edge without crowding the title.
         group(position: (62, 0), size: (38, 100), origin: top-left){
-            polygon(points: [(45, 0), (100, 0), (100, 100), (88, 100)], background-color: "#101f38")
-            cubic-curve(from: (10, 0), ctrl1: (92, 20), ctrl2: (4, 57), to: (100, 100), color: "#344d83", stroke: 2)
-            cubic-curve(from: (17, 0), ctrl1: (98, 20), ctrl2: (10, 57), to: (100, 96), color: "#61518e", stroke: 1.2)
-            cubic-curve(from: (24, 0), ctrl1: (100, 20), ctrl2: (16, 57), to: (100, 91), color: documentColors[0], stroke: 0.6)
-            cubic-curve(from: (100, 20), ctrl1: (38, 50), ctrl2: (95, 70), to: (35, 100), color: "#4a6689", stroke: 0.6)
+            polygon(flip-x: themeMirror, points: [(45, 0), (100, 0), (100, 100), (88, 100)], background-color: "#101f38")
+            cubic-curve(flip-x: themeMirror, from: (10, 0), ctrl1: (92, 20), ctrl2: (4, 57), to: (100, 100), color: "#344d83", stroke: 2)
+            cubic-curve(flip-x: themeMirror, from: (17, 0), ctrl1: (98, 20), ctrl2: (10, 57), to: (100, 96), color: "#61518e", stroke: 1.2)
+            cubic-curve(flip-x: themeMirror, from: (24, 0), ctrl1: (100, 20), ctrl2: (16, 57), to: (100, 91), color: documentColors[0], stroke: 0.6)
+            cubic-curve(flip-x: themeMirror, from: (100, 20), ctrl1: (38, 50), ctrl2: (95, 70), to: (35, 100), color: "#4a6689", stroke: 0.6)
         }
 
         // Editorial corner marks (top-left, bottom-right)
@@ -612,14 +621,14 @@ styles{
 }
 
 @define section-slide(title, number:"", subtitle:""){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
         group(position: (62, 0), size: (38, 100), origin: top-left){
-            polygon(points: [(45, 0), (100, 0), (100, 100), (88, 100)], background-color: "#101f38")
-            cubic-curve(from: (10, 0), ctrl1: (92, 20), ctrl2: (4, 57), to: (100, 100), color: "#344d83", stroke: 2)
-            cubic-curve(from: (17, 0), ctrl1: (98, 20), ctrl2: (10, 57), to: (100, 96), color: "#61518e", stroke: 1.2)
-            cubic-curve(from: (24, 0), ctrl1: (100, 20), ctrl2: (16, 57), to: (100, 91), color: documentColors[0], stroke: 0.6)
-            cubic-curve(from: (100, 20), ctrl1: (38, 50), ctrl2: (95, 70), to: (35, 100), color: "#4a6689", stroke: 0.6)
+            polygon(flip-x: themeMirror, points: [(45, 0), (100, 0), (100, 100), (88, 100)], background-color: "#101f38")
+            cubic-curve(flip-x: themeMirror, from: (10, 0), ctrl1: (92, 20), ctrl2: (4, 57), to: (100, 100), color: "#344d83", stroke: 2)
+            cubic-curve(flip-x: themeMirror, from: (17, 0), ctrl1: (98, 20), ctrl2: (10, 57), to: (100, 96), color: "#61518e", stroke: 1.2)
+            cubic-curve(flip-x: themeMirror, from: (24, 0), ctrl1: (100, 20), ctrl2: (16, 57), to: (100, 91), color: documentColors[0], stroke: 0.6)
+            cubic-curve(flip-x: themeMirror, from: (100, 20), ctrl1: (38, 50), ctrl2: (95, 70), to: (35, 100), color: "#4a6689", stroke: 0.6)
         }
         text("${number}", position: (8, 29), origin: left, font-size: 10%P, font-bold, font-family: "SansSerif", color: documentColors[0])
         group(position: (8, 33), size: (56, 19), origin: top-left){
@@ -639,7 +648,7 @@ styles{
     if(number!="" || subtitle!=""){
         section-slide(title:title, number:number, subtitle:subtitle){ slot }
     }
-    if(number=="" && subtitle==""){ page{
+    if(number=="" && subtitle==""){ page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
 
         @define header{
@@ -649,8 +658,8 @@ styles{
                 origin: top-left
             ){
                 // Angled edge motif ties content slides to the cover.
-                polygon(points: [(91, 0), (95, 0), (98, 40), (94, 40)], background-color: "#293b78")
-                polygon(points: [(96, 0), (98, 0), (100, 26), (100, 40)], background-color: documentColors[0])
+                polygon(flip-x: themeMirror, points: [(91, 0), (95, 0), (98, 40), (94, 40)], background-color: "#293b78")
+                polygon(flip-x: themeMirror, points: [(96, 0), (98, 0), (100, 26), (100, 40)], background-color: documentColors[0])
                 // Accent tick + chapter kicker
                 rectangle(position: (3, 30), size: (2.2, 2.5), background-color: documentColors[0])
                 text(
@@ -874,7 +883,7 @@ styles{
 ////////////////////
 
 @define thankyou-slide(title:""){
-    page{
+    page(dir: documentDir, mirror-position: themeMirror){
         rectangle(background-color: documentBg)
 
         styles{
@@ -921,11 +930,11 @@ styles{
 
         // Sweeping paths bring movement to the edge without crowding the title.
         group(position: (62, 0), size: (38, 100), origin: top-left){
-            polygon(points: [(45, 0), (100, 0), (100, 100), (88, 100)], background-color: "#101f38")
-            cubic-curve(from: (10, 0), ctrl1: (92, 20), ctrl2: (4, 57), to: (100, 100), color: "#344d83", stroke: 2)
-            cubic-curve(from: (17, 0), ctrl1: (98, 20), ctrl2: (10, 57), to: (100, 96), color: "#61518e", stroke: 1.2)
-            cubic-curve(from: (24, 0), ctrl1: (100, 20), ctrl2: (16, 57), to: (100, 91), color: documentColors[0], stroke: 0.6)
-            cubic-curve(from: (100, 20), ctrl1: (38, 50), ctrl2: (95, 70), to: (35, 100), color: "#4a6689", stroke: 0.6)
+            polygon(flip-x: themeMirror, points: [(45, 0), (100, 0), (100, 100), (88, 100)], background-color: "#101f38")
+            cubic-curve(flip-x: themeMirror, from: (10, 0), ctrl1: (92, 20), ctrl2: (4, 57), to: (100, 100), color: "#344d83", stroke: 2)
+            cubic-curve(flip-x: themeMirror, from: (17, 0), ctrl1: (98, 20), ctrl2: (10, 57), to: (100, 96), color: "#61518e", stroke: 1.2)
+            cubic-curve(flip-x: themeMirror, from: (24, 0), ctrl1: (100, 20), ctrl2: (16, 57), to: (100, 91), color: documentColors[0], stroke: 0.6)
+            cubic-curve(flip-x: themeMirror, from: (100, 20), ctrl1: (38, 50), ctrl2: (95, 70), to: (35, 100), color: "#4a6689", stroke: 0.6)
         }
 
         // Editorial corner marks, mirrored from the cover
